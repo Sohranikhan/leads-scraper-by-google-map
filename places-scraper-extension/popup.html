@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Places Scraper Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="icons/icon48.png" alt="" class="logo" />
+    <div>
+      <h1>Places Scraper Pro</h1>
+      <p class="subtitle">Extract Google Maps business listings</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scraping scope -->
+    <section class="card">
+      <h2>Scraping Scope</h2>
+      <label class="radio">
+        <input type="radio" name="scope" value="current" checked />
+        <span>Current page only</span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="scope" value="all" />
+        <span>All pages (auto-scroll)</span>
+      </label>
+
+      <label class="field">
+        <span>Max results (0 = no cap)</span>
+        <input type="number" id="maxResults" value="200" min="0" max="5000" />
+      </label>
+
+      <button id="startBtn" class="btn btn-primary">Start Scraping</button>
+      <button id="clearBtn" class="btn btn-ghost">Clear</button>
+
+      <div id="progress" class="progress">Ready.</div>
+      <div class="counter">
+        <span id="count">0</span> listings scraped
+      </div>
+    </section>
+
+    <!-- Export -->
+    <section class="card">
+      <h2>Export</h2>
+      <button id="exportBtn" class="btn btn-primary" disabled>Export to CSV</button>
+    </section>
+
+    <!-- Webhook -->
+    <section class="card">
+      <h2>Send to Webhook / API</h2>
+      <label class="field">
+        <span>Endpoint URL</span>
+        <input type="url" id="webhookUrl" placeholder="https://api.example.com/leads" />
+      </label>
+      <label class="field">
+        <span>Headers (one per line, key: value)</span>
+        <textarea id="webhookHeaders" rows="3" placeholder="Authorization: Bearer YOUR_TOKEN&#10;X-Custom: value"></textarea>
+      </label>
+      <label class="field">
+        <span>Method</span>
+        <select id="webhookMethod">
+          <option value="POST" selected>POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+        </select>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="autoSend" />
+        <span>Auto-send each new record as scraped (streaming)</span>
+      </label>
+      <button id="sendBtn" class="btn btn-primary" disabled>Send Now</button>
+    </section>
+
+    <!-- Log -->
+    <section class="card">
+      <h2>Status Log</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
